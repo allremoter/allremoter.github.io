@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup Guide | AllRemoter</title>
+<link rel="icon" href="allremoter.png">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000;
+  color: #eaf6ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+header {
+  text-align: center;
+  padding: 35px 20px;
+  background: radial-gradient(ellipse, #092238, #000 75%);
+  border-bottom: 1px solid #17354b;
+}
+header img { width: 130px; border-radius: 20px; }
+h1, h2 { color: #00cfff; }
+main { max-width: 1000px; margin: auto; padding: 25px; }
+section {
+  background: #07121e;
+  border: 1px solid #17354b;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 25px 0;
+}
+li { margin-bottom: 12px; color: #b9cbd9; }
+p { color: #b9cbd9; }
+a { color: #00cfff; }
+select {
+  background: #071b30;
+  color: #00cfff;
+  padding: 10px;
+  border: 1px solid #174768;
+  border-radius: 8px;
+}
+.button {
+  display: inline-block;
+  background: #00cfff;
+  color: #00111c;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 10px;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid #17354b;
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="allremoter.png" alt="AllRemoter">
+<h1 id="title"></h1>
+<p id="intro"></p>
+<select id="language">
+<option value="en">English</option>
+<option value="tr">Türkçe</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="it">Italiano</option>
+<option value="ru">Русский</option>
+<option value="ar">العربية</option>
+</select>
+<a class="button" id="home" href="./"></a>
+</header>
+
+<main id="content"></main>
+
+<footer>
+<p>© 2026 AllRemoter. All rights reserved.</p>
+<a href="mailto:allremoter@gmail.com">allremoter@gmail.com</a>
+<p><a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+<script>
+const translations = {
+en: [
+"Setup Guide",
+"Choose how you want to use AllRemoter.",
+"Back to Home",
+[
+["🎮 Control Center",
+"Install AllRemoter on your Android phone.",
+"Connect your phone and television to the same local network.",
+"Enable Developer Options and network ADB debugging on your compatible Android TV or TV Box.",
+"Open Control Center, scan for devices or enter the television IP address.",
+"Authorize the connection on the television and test the remote controls.",
+"Receiver installation is not required for local ADB control."],
+
+["📺 Receiver",
+"Install AllRemoter on the Android device that will receive videos.",
+"Open Receiver and sign in with your Google account.",
+"Enable Receiver and complete the permission wizard.",
+"Allow notifications, background operation and overlay access when required.",
+"Check that the receiver status is online.",
+"An enabled receiver can start automatically after device startup."],
+
+["🌐 Internet Control",
+"Enable Receiver on the destination Android device.",
+"Sign in with the same Google account on both devices.",
+"Open Internet Control on your controlling phone.",
+"Select the online destination device.",
+"Search for a video and send it to the selected device.",
+"Cloud control does not require ADB or router port forwarding."],
+
+["🖥 Computer Control",
+"Install AllRemoter Desktop on your Linux computer when the package becomes available.",
+"Launch the Portable or AppImage version.",
+"Make the AppImage executable before launching it.",
+"Sign in with the same Google account used on your phone.",
+"Open Computer Control on your phone and select the online computer.",
+"Choose windowed or fullscreen playback and send a video.",
+"Automatic startup is optional. Windows support is under development."],
+
+["🔧 Troubleshooting",
+"Check network connectivity and device status.",
+"For local control, confirm the IP address and ADB authorization.",
+"For internet control, confirm that both devices use the same Google account.",
+"Check receiver permissions and battery restrictions.",
+"Never expose the ADB port directly to the internet."]
+]],
+
+tr: [
+"Kurulum Kılavuzu",
+"AllRemoter uygulamasını nasıl kullanmak istediğinizi seçin.",
+"Ana Sayfaya Dön",
+[
+["🎮 Kontrol Merkezi",
+"Android telefonunuza AllRemoter uygulamasını kurun.",
+"Telefonunuzu ve televizyonunuzu aynı yerel ağa bağlayın.",
+"Uyumlu Android TV veya TV Box cihazınızda geliştirici seçeneklerini ve ağ üzerinden ADB hata ayıklamayı etkinleştirin.",
+"Kontrol Merkezi bölümünü açın. Cihazları tarayın veya televizyonun IP adresini girin.",
+"Televizyondaki bağlantı iznini onaylayın ve kumanda işlevlerini test edin.",
+"Yerel ADB kontrolü için Receiver kurulumu gerekmez."],
+
+["📺 Receiver (Alıcı)",
+"Video alacak Android cihaza AllRemoter uygulamasını kurun.",
+"Receiver bölümünü açın ve Google hesabınızla giriş yapın.",
+"Receiver özelliğini etkinleştirin ve izin sihirbazını tamamlayın.",
+"Gerektiğinde bildirim, arka planda çalışma ve diğer uygulamaların üzerinde gösterme izinlerini verin.",
+"Receiver durumunun çevrimiçi olduğunu kontrol edin.",
+"Etkinleştirilen Receiver cihaz açıldığında otomatik başlayabilir."],
+
+["🌐 İnternet Üzerinden Kontrol",
+"Hedef Android cihazda Receiver özelliğini etkinleştirin.",
+"Her iki cihazda aynı Google hesabıyla giriş yapın.",
+"Kontrol eden telefonda İnternet Üzerinden Kontrol bölümünü açın.",
+"Çevrimiçi hedef cihazı seçin.",
+"Video arayın ve seçtiğiniz cihaza gönderin.",
+"İnternet kontrolü için ADB veya modem port yönlendirmesi gerekmez."],
+
+["🖥 Bilgisayar Kontrolü",
+"Kurulum paketi yayınlandığında Linux bilgisayarınıza AllRemoter Desktop uygulamasını kurun.",
+"Portable veya AppImage sürümünü çalıştırın.",
+"AppImage dosyasına çalıştırma izni verin.",
+"Telefonunuzda kullandığınız Google hesabıyla giriş yapın.",
+"Telefonda Bilgisayar Kontrolü bölümünü açın ve çevrimiçi bilgisayarı seçin.",
+"Pencereli veya tam ekran oynatmayı seçerek video gönderin.",
+"Otomatik başlatma isteğe bağlıdır. Windows desteği geliştirme aşamasındadır."],
+
+["🔧 Sorun Giderme",
+"Ağ bağlantısını ve cihaz durumunu kontrol edin.",
+"Yerel kontrolde IP adresini ve ADB yetkilendirmesini doğrulayın.",
+"İnternet kontrolünde iki cihazın aynı Google hesabını kullandığını doğrulayın.",
+"Receiver izinlerini ve pil kısıtlamalarını kontrol edin.",
+"ADB bağlantı noktasını doğrudan internete açmayın."]
+]],
+
+de: [
+"Einrichtungsanleitung",
+"Wählen Sie, wie Sie AllRemoter verwenden möchten.",
+"Zur Startseite",
+[
+["🎮 Kontrollzentrum",
+"Installieren Sie AllRemoter auf Ihrem Android-Smartphone.",
+"Verbinden Sie beide Geräte mit demselben lokalen Netzwerk.",
+"Aktivieren Sie die Entwickleroptionen und Netzwerk-ADB auf dem kompatiblen Fernseher.",
+"Suchen Sie nach Geräten oder geben Sie die IP-Adresse ein.",
+"Bestätigen Sie die ADB-Verbindung am Fernseher.",
+"Für lokale ADB-Steuerung ist kein Receiver erforderlich."],
+
+["📺 Receiver",
+"Installieren Sie AllRemoter auf dem Empfangsgerät.",
+"Melden Sie sich mit Ihrem Google-Konto an.",
+"Aktivieren Sie den Receiver und erteilen Sie die erforderlichen Berechtigungen.",
+"Überprüfen Sie den Online-Status.",
+"Der aktivierte Receiver kann beim Gerätestart automatisch starten."],
+
+["🌐 Internetsteuerung",
+"Aktivieren Sie den Receiver am Zielgerät.",
+"Verwenden Sie auf beiden Geräten dasselbe Google-Konto.",
+"Öffnen Sie die Internetsteuerung und wählen Sie das Online-Gerät.",
+"Suchen und senden Sie ein Video.",
+"ADB und Portweiterleitung sind nicht erforderlich."],
+
+["🖥 Computersteuerung",
+"Installieren Sie AllRemoter Desktop für Linux nach Veröffentlichung.",
+"Starten Sie die Portable- oder ausführbare AppImage-Version.",
+"Melden Sie sich mit demselben Google-Konto an.",
+"Wählen Sie den Computer auf Ihrem Smartphone.",
+"Wählen Sie Fenster- oder Vollbildmodus.",
+"Autostart ist optional. Windows-Unterstützung ist in Entwicklung."],
+
+["🔧 Fehlerbehebung",
+"Überprüfen Sie Netzwerk, IP-Adresse und ADB-Berechtigung.",
+"Überprüfen Sie das Google-Konto und die Receiver-Berechtigungen.",
+"Geben Sie den ADB-Port niemals direkt im Internet frei."]
+]],
+
+fr: [
+"Guide d’installation",
+"Choisissez comment utiliser AllRemoter.",
+"Retour à l’accueil",
+[
+["🎮 Centre de contrôle",
+"Installez AllRemoter sur votre téléphone Android.",
+"Connectez les appareils au même réseau local.",
+"Activez les options développeur et le débogage ADB réseau sur le téléviseur compatible.",
+"Recherchez les appareils ou saisissez leur adresse IP.",
+"Autorisez la connexion ADB sur le téléviseur.",
+"Le Receiver n’est pas nécessaire pour le contrôle ADB local."],
+
+["📺 Receiver",
+"Installez AllRemoter sur l’appareil récepteur.",
+"Connectez-vous à votre compte Google.",
+"Activez le Receiver et accordez les autorisations nécessaires.",
+"Vérifiez que le récepteur est en ligne.",
+"Le Receiver activé peut démarrer automatiquement."],
+
+["🌐 Contrôle par Internet",
+"Activez le Receiver sur l’appareil cible.",
+"Utilisez le même compte Google sur les deux appareils.",
+"Sélectionnez l’appareil en ligne.",
+"Recherchez et envoyez une vidéo.",
+"ADB et la redirection de ports ne sont pas nécessaires."],
+
+["🖥 Contrôle de l’ordinateur",
+"Installez AllRemoter Desktop pour Linux après sa publication.",
+"Lancez la version Portable ou AppImage exécutable.",
+"Utilisez le même compte Google.",
+"Sélectionnez votre ordinateur depuis le téléphone.",
+"Choisissez le mode fenêtré ou plein écran.",
+"Le démarrage automatique est facultatif. Windows est en développement."],
+
+["🔧 Dépannage",
+"Vérifiez le réseau, l’adresse IP et l’autorisation ADB.",
+"Vérifiez le compte Google et les autorisations du Receiver.",
+"N’exposez jamais le port ADB directement à Internet."]
+]],
+
+es: [
+"Guía de instalación",
+"Elige cómo utilizar AllRemoter.",
+"Volver al inicio",
+[
+["🎮 Centro de control",
+"Instala AllRemoter en tu teléfono Android.",
+"Conecta ambos dispositivos a la misma red local.",
+"Activa las opciones de desarrollador y la depuración ADB por red en el televisor compatible.",
+"Busca dispositivos o introduce la dirección IP.",
+"Autoriza la conexión ADB en el televisor.",
+"No necesitas Receiver para el control ADB local."],
+
+["📺 Receiver",
+"Instala AllRemoter en el dispositivo receptor.",
+"Inicia sesión con tu cuenta de Google.",
+"Activa Receiver y concede los permisos necesarios.",
+"Comprueba que el receptor esté en línea.",
+"El Receiver activado puede iniciarse automáticamente."],
+
+["🌐 Control por Internet",
+"Activa Receiver en el dispositivo de destino.",
+"Utiliza la misma cuenta de Google en ambos dispositivos.",
+"Selecciona el dispositivo en línea.",
+"Busca y envía un vídeo.",
+"No necesitas ADB ni redirección de puertos."],
+
+["🖥 Control del ordenador",
+"Instala AllRemoter Desktop para Linux cuando se publique.",
+"Ejecuta la versión Portable o AppImage ejecutable.",
+"Inicia sesión con la misma cuenta de Google.",
+"Selecciona el ordenador desde tu teléfono.",
+"Elige reproducción en ventana o pantalla completa.",
+"El inicio automático es opcional. Windows está en desarrollo."],
+
+["🔧 Solución de problemas",
+"Comprueba la red, la dirección IP y la autorización ADB.",
+"Comprueba la cuenta de Google y los permisos de Receiver.",
+"Nunca expongas el puerto ADB directamente a Internet."]
+]],
+
+it: [
+"Guida alla configurazione",
+"Scegli come utilizzare AllRemoter.",
+"Torna alla home",
+[
+["🎮 Centro di controllo",
+"Installa AllRemoter sul telefono Android.",
+"Collega entrambi i dispositivi alla stessa rete locale.",
+"Attiva le opzioni sviluppatore e il debug ADB di rete sul televisore compatibile.",
+"Cerca i dispositivi o inserisci l’indirizzo IP.",
+"Autorizza la connessione ADB sul televisore.",
+"Il Receiver non è necessario per il controllo ADB locale."],
+
+["📺 Receiver",
+"Installa AllRemoter sul dispositivo ricevente.",
+"Accedi con il tuo account Google.",
+"Attiva Receiver e concedi le autorizzazioni necessarie.",
+"Verifica che il ricevitore sia online.",
+"Il Receiver attivato può avviarsi automaticamente."],
+
+["🌐 Controllo via Internet",
+"Attiva Receiver sul dispositivo di destinazione.",
+"Usa lo stesso account Google su entrambi i dispositivi.",
+"Seleziona il dispositivo online.",
+"Cerca e invia un video.",
+"ADB e inoltro delle porte non sono necessari."],
+
+["🖥 Controllo del computer",
+"Installa AllRemoter Desktop per Linux dopo la pubblicazione.",
+"Avvia la versione Portable o AppImage eseguibile.",
+"Accedi con lo stesso account Google.",
+"Seleziona il computer dal telefono.",
+"Scegli la modalità finestra o schermo intero.",
+"L’avvio automatico è facoltativo. Windows è in sviluppo."],
+
+["🔧 Risoluzione dei problemi",
+"Controlla rete, indirizzo IP e autorizzazione ADB.",
+"Controlla l’account Google e i permessi del Receiver.",
+"Non esporre mai la porta ADB direttamente a Internet."]
+]],
+
+ru: [
+"Руководство по настройке",
+"Выберите способ использования AllRemoter.",
+"На главную",
+[
+["🎮 Центр управления",
+"Установите AllRemoter на Android-смартфон.",
+"Подключите оба устройства к одной локальной сети.",
+"Включите параметры разработчика и сетевую отладку ADB на совместимом телевизоре.",
+"Найдите устройства или введите IP-адрес.",
+"Подтвердите подключение ADB на телевизоре.",
+"Для локального управления ADB Receiver не требуется."],
+
+["📺 Receiver",
+"Установите AllRemoter на принимающее устройство.",
+"Войдите в аккаунт Google.",
+"Включите Receiver и предоставьте необходимые разрешения.",
+"Убедитесь, что устройство находится в сети.",
+"Включённый Receiver может запускаться автоматически."],
+
+["🌐 Управление через интернет",
+"Включите Receiver на целевом устройстве.",
+"Используйте один аккаунт Google на обоих устройствах.",
+"Выберите устройство в сети.",
+"Найдите и отправьте видео.",
+"ADB и перенаправление портов не требуются."],
+
+["🖥 Управление компьютером",
+"Установите AllRemoter Desktop для Linux после публикации.",
+"Запустите Portable или исполняемый AppImage.",
+"Войдите в тот же аккаунт Google.",
+"Выберите компьютер на смартфоне.",
+"Выберите оконный или полноэкранный режим.",
+"Автозапуск необязателен. Поддержка Windows разрабатывается."],
+
+["🔧 Устранение неполадок",
+"Проверьте сеть, IP-адрес и разрешение ADB.",
+"Проверьте аккаунт Google и разрешения Receiver.",
+"Не открывайте порт ADB напрямую в интернет."]
+]],
+
+ar: [
+"دليل الإعداد",
+"اختر طريقة استخدام AllRemoter.",
+"العودة إلى الصفحة الرئيسية",
+[
+["🎮 مركز التحكم",
+"ثبّت AllRemoter على هاتف Android.",
+"وصّل الجهازين بالشبكة المحلية نفسها.",
+"فعّل خيارات المطور وتصحيح ADB عبر الشبكة على التلفزيون المتوافق.",
+"ابحث عن الأجهزة أو أدخل عنوان IP.",
+"وافق على اتصال ADB على التلفزيون.",
+"لا يلزم تثبيت Receiver للتحكم المحلي عبر ADB."],
+
+["📺 جهاز الاستقبال",
+"ثبّت AllRemoter على الجهاز المستقبل.",
+"سجّل الدخول باستخدام حساب Google.",
+"فعّل Receiver وامنح الأذونات المطلوبة.",
+"تحقق من أن جهاز الاستقبال متصل بالإنترنت.",
+"يمكن تشغيل Receiver المفعّل تلقائياً عند بدء تشغيل الجهاز."],
+
+["🌐 التحكم عبر الإنترنت",
+"فعّل Receiver على الجهاز المستهدف.",
+"استخدم حساب Google نفسه على الجهازين.",
+"اختر الجهاز المتصل.",
+"ابحث عن مقطع فيديو وأرسله.",
+"لا يلزم استخدام ADB أو إعادة توجيه المنافذ."],
+
+["🖥 التحكم بالكمبيوتر",
+"ثبّت AllRemoter Desktop لنظام Linux بعد نشره.",
+"شغّل إصدار Portable أو AppImage القابل للتنفيذ.",
+"سجّل الدخول باستخدام حساب Google نفسه.",
+"اختر الكمبيوتر من هاتفك.",
+"اختر التشغيل في نافذة أو ملء الشاشة.",
+"التشغيل التلقائي اختياري. دعم Windows قيد التطوير."],
+
+["🔧 استكشاف الأخطاء وإصلاحها",
+"تحقق من الشبكة وعنوان IP وتفويض ADB.",
+"تحقق من حساب Google وأذونات Receiver.",
+"لا تفتح منفذ ADB مباشرة على الإنترنت."]
+]]
+};
+
+function changeLanguage(lang) {
+  if (!translations[lang]) lang = "en";
+
+  const t = translations[lang];
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = t[0] + " | AllRemoter";
+
+  document.getElementById("title").textContent = t[0];
+  document.getElementById("intro").textContent = t[1];
+  document.getElementById("home").textContent = t[2];
+  document.getElementById("language").value = lang;
+
+  const content = document.getElementById("content");
+  content.replaceChildren();
+
+  t[3].forEach(group => {
+    const section = document.createElement("section");
+    const heading = document.createElement("h2");
+    heading.textContent = group[0];
+    section.appendChild(heading);
+
+    const list = document.createElement("ol");
+    group.slice(1).forEach(step => {
+      const li = document.createElement("li");
+      li.textContent = step;
+      list.appendChild(li);
+    });
+
+    section.appendChild(list);
+    content.appendChild(section);
+  });
+
+  localStorage.setItem("allremoter_setup_language", lang);
+}
+
+document.getElementById("language").addEventListener(
+  "change", event => changeLanguage(event.target.value)
+);
+
+const saved = localStorage.getItem("allremoter_setup_language");
+const browser = navigator.language.split("-")[0];
+
+changeLanguage(saved || browser);
+</script>
+
+</body>
+</html>
