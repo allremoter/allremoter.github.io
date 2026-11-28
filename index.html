@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AllRemoter - Control your TVs, Android devices and computers from one application.">
+<title>AllRemoter | All devices. One control.</title>
+<link rel="icon" href="allremoter.png">
+<style>
+:root {
+  color-scheme: dark;
+  --blue: #00cfff;
+  --muted: #a3b6c8;
+  --panel: #071320;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #000;
+  color: #eef6ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.65;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 18px 6%;
+  border-bottom: 1px solid #17354b;
+}
+nav strong { font-size: 24px; }
+nav a {
+  color: #c8d9e8;
+  text-decoration: none;
+  margin: 8px;
+}
+span.accent { color: var(--blue); }
+.hero {
+  text-align: center;
+  padding: 65px 20px 75px;
+  background: radial-gradient(ellipse at center,
+    #071b30 0%, #000 65%);
+}
+.logo {
+  width: 250px;
+  max-width: 75%;
+  border-radius: 30px;
+}
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+h2 {
+  text-align: center;
+  font-size: 32px;
+}
+.hero h2 {
+  color: var(--blue);
+  font-size: 25px;
+}
+p { color: var(--muted); }
+.hero p {
+  max-width: 650px;
+  margin: 20px auto 30px;
+}
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: #00111c;
+  padding: 13px 28px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.button:hover { background: #85eaff; }
+section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 45px 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+    minmax(230px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #16405c;
+  border-radius: 16px;
+  padding: 25px;
+}
+.card:hover { border-color: var(--blue); }
+.card h3 { color: var(--blue); }
+.symbol { font-size: 42px; }
+.status {
+  display: inline-block;
+  border: 1px solid #31546d;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: #b9d9ed;
+}
+a { color: var(--blue); }
+.center { text-align: center; }
+footer {
+  text-align: center;
+  border-top: 1px solid #17354b;
+  padding: 35px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>All<span class="accent">Remoter</span></strong>
+  <div>
+    <a href="#features">Features</a>
+    <a href="#downloads">Downloads</a>
+    <a href="#setup">Setup</a>
+    <a href="#support">Support</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="logo" src="allremoter.png" alt="AllRemoter logo">
+  <h1>All<span class="accent">Remoter</span></h1>
+  <h2>All devices. One control.</h2>
+  <p>
+    Connect your devices. Control your entertainment.
+    Send videos to your television, Android TV Box
+    or computer from a single application.
+  </p>
+  <a class="button" href="#downloads">Explore AllRemoter</a>
+</header>
+
+<section id="features">
+  <h2>One app. More possibilities.</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="symbol">🎮</div>
+      <h3>Control Center</h3>
+      <p>Discover devices, control playback, adjust volume
+      and manage your video playlists.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">🎙️</div>
+      <h3>Voice & Text Search</h3>
+      <p>Find videos using your voice or keyboard
+      and send them to a selected device.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">🌐</div>
+      <h3>Internet Control</h3>
+      <p>Connect compatible receivers through your
+      Google account, even across different networks.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">🖥️</div>
+      <h3>Desktop Receiver</h3>
+      <p>Send videos to your computer in windowed
+      or fullscreen playback mode.</p>
+    </article>
+  </div>
+</section>
+
+<section id="downloads">
+  <h2>Choose your platform</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="symbol">📱</div>
+      <h3>Android</h3>
+      <p>AllRemoter for smartphones and tablets.</p>
+      <div class="status">Testing · v0.20.5</div>
+    </article>
+    <article class="card">
+      <div class="symbol">📺</div>
+      <h3>Android TV</h3>
+      <p>Receiver mode for Android TV and TV Box.</p>
+      <div class="status">Testing</div>
+    </article>
+    <article class="card">
+      <div class="symbol">🐧</div>
+      <h3>Linux</h3>
+      <p>AllRemoter Desktop. Portable and AppImage editions.</p>
+      <div class="status">In preparation</div>
+    </article>
+    <article class="card">
+      <div class="symbol">🪟</div>
+      <h3>Windows</h3>
+      <p>AllRemoter Desktop for Windows computers.</p>
+      <div class="status">In development</div>
+    </article>
+  </div>
+  <p class="center">
+    Public downloads will become available after testing.
+  </p>
+</section>
+
+<section id="setup">
+  <h2>Getting started</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>01 — Install</h3>
+      <p>Install AllRemoter on your Android controller.
+      Choose the appropriate receiver for your target device.</p>
+    </article>
+    <article class="card">
+      <h3>02 — Connect</h3>
+      <p>Use local network control on compatible Android TVs,
+      or sign in with the same Google account for cloud control.</p>
+    </article>
+    <article class="card">
+      <h3>03 — Enjoy</h3>
+      <p>Select your device, search for a video
+      and start playback.</p>
+    </article>
+  </div>
+</section>
+
+<section id="support" class="center">
+  <h2>Support & Contact</h2>
+  <p>Questions, feedback or technical support?</p>
+  <a class="button" href="mailto:allremoter@gmail.com">
+    Contact AllRemoter
+  </a>
+  <p>
+    <a href="https://github.com/allremoter/allremoter.github.io">
+      Official GitHub
+    </a>
+  </p>
+</section>
+
+<footer>
+  <strong>All<span class="accent">Remoter</span></strong>
+  <p>All devices. One control.</p>
+  <p>© 2026 AllRemoter. All rights reserved.</p>
+  <a href="mailto:allremoter@gmail.com">allremoter@gmail.com</a>
+  <p>Independent application. Not affiliated with Google or YouTube.</p>
+</footer>
+
+</body>
+</html>
